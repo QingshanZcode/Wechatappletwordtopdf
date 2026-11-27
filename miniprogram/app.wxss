@@ -1,0 +1,51 @@
+page {
+  --primary: #13C2C2;
+  --primary-ink: #087F83;
+  --primary-soft: #E6FFFB;
+  --text: #1F2329;
+  --muted: #66727B;
+  --border: #E5EAED;
+  background: #F5F7F8;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+view, button, text { box-sizing: border-box; }
+button {
+  margin: 0;
+  padding: 0 28rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88rpx;
+}
+button::after { border: 0; }
+button[disabled] { opacity: .5; }
+.page { padding: 40rpx 32rpx 40rpx; padding-bottom: calc(40rpx + env(safe-area-inset-bottom)); }
+.card { background: #FFF; border: 1rpx solid var(--border); border-radius: 16rpx; }
+.btn-primary { background: var(--primary); color: #083C40; }
+.btn-ghost { background: #FFF; color: var(--primary-ink); border: 1rpx solid #A8DDDA; }
+.btn-neutral { background: #F1F4F6; color: #35424D; }
+.tip { color: var(--muted); font-size: 24rpx; }
+.ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.section-title { font-size: 30rpx; font-weight: 600; line-height: 1.5; }
+.page-title { font-size: 42rpx; font-weight: 700; line-height: 1.35; }
+.page-caption { margin-top: 10rpx; color: var(--muted); font-size: 26rpx; }
+.header-label { color: var(--primary-ink); font-size: 22rpx; font-weight: 600; }
+.file-icon { flex-shrink: 0; width: 80rpx; height: 100rpx; background: #EAF3FF; border: 1rpx solid #BCD3EF; border-radius: 8rpx; position: relative; display: flex; align-items: flex-end; padding: 10rpx 8rpx; color: #235BA5; font-size: 23rpx; font-weight: 700; }
+.file-icon::after { content: ""; position: absolute; width: 20rpx; height: 20rpx; right: 8rpx; top: 12rpx; border-top: 3rpx solid currentColor; border-right: 3rpx solid currentColor; opacity: .45; }
+.file-icon.pdf { background: #FFF0F0; color: #B02C3C; border-color: #F0CDD2; }
+.file-meta { flex: 1; min-width: 0; }
+.file-name { font-size: 28rpx; font-weight: 600; }
+.file-subtitle { font-size: 24rpx; color: var(--muted); margin-top: 8rpx; }
+.loading-ring { width: 60rpx; height: 60rpx; border: 5rpx solid #CFEFED; border-top-color: var(--primary-ink); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.text-button { min-height: 88rpx; background: transparent; color: var(--primary-ink); font-size: 26rpx; font-weight: 500; }
+.error-text { color: #A22E3D; font-size: 26rpx; }
+.status-dot { width: 10rpx; height: 10rpx; border-radius: 50%; background: var(--primary-ink); display: inline-block; margin-right: 10rpx; }

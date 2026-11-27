@@ -1,0 +1,24 @@
+{
+  "pages": ["pages/index/index", "pages/history/history", "pages/help/help", "pages/edit/edit"],
+  "window": {
+    "navigationBarTitleText": "青Word转PDF",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F7F8",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#66727B",
+    "selectedColor": "#087F83",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "转换", "iconPath": "assets/convert.png", "selectedIconPath": "assets/convert-active.png" },
+      { "pagePath": "pages/history/history", "text": "记录", "iconPath": "assets/history.png", "selectedIconPath": "assets/history-active.png" },
+      { "pagePath": "pages/help/help", "text": "帮助", "iconPath": "assets/help.png", "selectedIconPath": "assets/help-active.png" }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

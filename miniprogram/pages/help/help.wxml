@@ -1,0 +1,25 @@
+<view class="page help-page">
+  <view class="page-title">使用帮助</view><view class="page-caption">关于转换、保存与文档隐私</view>
+  <view class="help-section">
+    <view class="section-title">从 Word 到 PDF</view>
+    <view class="help-step"><text class="help-number">01</text><view><view class="help-step-title">发送到微信</view><view class="tip">将 Word 文档发给文件传输助手或任意聊天</view></view></view>
+    <view class="help-step"><text class="help-number">02</text><view><view class="help-step-title">选择并转换</view><view class="tip">回到转换页，选择聊天中的 .doc / .docx</view></view></view>
+    <view class="help-step"><text class="help-number">03</text><view><view class="help-step-title">检查并保存</view><view class="tip">预览结果，发送到聊天或在电脑上存盘</view></view></view>
+  </view>
+  <view class="help-section">
+    <view class="section-title faq-title">常见问题</view>
+    <view wx:for="{{faqs}}" wx:key="id" class="faq">
+      <view class="faq-question" data-id="{{item.id}}" bindtap="toggleFaq" aria-role="button" aria-label="{{item.title}}" aria-expanded="{{opened === item.id}}"><text>{{item.title}}</text><text class="faq-toggle">{{opened === item.id ? '−' : '+'}}</text></view>
+      <view wx:if="{{opened === item.id}}" class="faq-answer">{{item.answer}}</view>
+    </view>
+  </view>
+  <view class="help-section privacy-section">
+    <view class="section-title">文档隐私</view>
+    <view class="privacy-row"><text class="privacy-dot"></text><view>仅处理你主动选择的文档，不读取其他聊天内容。</view></view>
+    <view class="privacy-row"><text class="privacy-dot"></text><view>源 Word 在转换结束后立即尝试删除，删除异常时由定时任务重试。PDF 云端保留 7 天。</view></view>
+    <view class="privacy-row"><text class="privacy-dot"></text><view>转换记录仅本人可见，临时下载链接请妥善保管。</view></view>
+    <button class="btn-ghost" bindtap="openPrivacy" aria-role="button" aria-label="查看用户隐私保护指引">查看隐私保护指引</button>
+  </view>
+  <button class="btn-neutral feedback-button" open-type="feedback" aria-role="button" aria-label="向开发者提交意见反馈">意见反馈</button>
+  <view class="help-footer">青Word转PDF</view>
+</view>

@@ -1,0 +1,32 @@
+<view class="page history-page">
+  <view class="page-title">转换记录</view>
+  <view class="page-caption">最近 7 天的 PDF，都在这里</view>
+  <view class="history-toolbar"><text class="header-label">我的文档</text><text class="tip">按转换时间排序</text></view>
+  <view wx:if="{{!configured}}" class="empty-state">
+    <view class="empty-document"><view></view><view></view><view></view></view>
+    <view class="section-title">云服务尚未连接</view>
+    <view class="tip">完成云环境配置后，即可查看转换记录</view>
+  </view>
+  <view wx:elif="{{!list.length && !loading && !loadError}}" class="empty-state">
+    <view class="empty-document"><view></view><view></view><view></view></view>
+    <view class="section-title">还没有转换记录</view>
+    <view class="tip">去转换一份 Word，让分享变得简单</view>
+    <button class="btn-primary" bindtap="goConvert" aria-role="button" aria-label="前往首页转换 Word 文档">去转换一个</button>
+  </view>
+  <view wx:for="{{list}}" wx:key="_id" class="swipe-row">
+    <view class="swipe-actions" style="width: {{actions.length * 128}}rpx">
+      <view wx:for="{{actions}}" wx:for-item="action" wx:key="key" class="swipe-action {{action.key}}" data-id="{{item._id}}" data-action="{{action.key}}" catchtap="swipeAction" aria-role="button" aria-label="{{action.label}} {{item.pdfName}}">{{action.label}}</view>
+    </view>
+    <view class="record-row {{item.dragging ? 'dragging' : ''}}" style="transform: translateX({{item.offset || 0}}px)" data-index="{{index}}" bindtouchstart="swipeStart" bindtouchmove="swipeMove" bindtouchend="swipeEnd" bindtouchcancel="swipeEnd">
+      <view class="record-main" data-id="{{item._id}}" bindtap="preview" aria-role="button" aria-label="预览 {{item.pdfName}}">
+        <view class="file-icon pdf">PDF</view>
+        <view class="file-meta"><view class="file-name ellipsis">{{item.pdfName}}</view><view class="file-subtitle">{{item.sizeLabel}}<text wx:if="{{item.modeLabel}}"> · {{item.modeLabel}}</text> · {{item.timeLabel}}</view><view class="record-expiry">剩余 {{item.days}} 天</view></view>
+      </view>
+      <button class="more-button" data-id="{{item._id}}" bindtap="more" aria-role="button" aria-label="{{item.pdfName}} 的更多操作">···</button>
+    </view>
+  </view>
+  <view wx:if="{{loading}}" class="list-status"><view class="loading-ring"></view><text>正在加载记录</text></view>
+  <view wx:if="{{loadError}}" class="load-error"><text class="error-text">{{loadError}}</text><button class="text-button" bindtap="reload" aria-role="button" aria-label="重新加载转换记录">重新加载</button></view>
+  <view wx:if="{{list.length && !hasMore && !loading}}" class="list-end">已显示全部记录</view>
+  <view class="retention-note">记录与云端文件保留 7 天后自动删除</view>
+</view>

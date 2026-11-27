@@ -1,0 +1,16 @@
+<view class="edit-page">
+  <view class="edit-header"><view class="title">{{fileName}}</view><view class="meta">共 {{paragraphCount}} 个段落</view></view>
+  <view class="edit-note">修改跨格式段落时，文字格式将沿用段落首个文字块。</view>
+  <scroll-view class="list" scroll-y="true" bindscroll="onScroll" aria-role="list" aria-label="可编辑段落列表">
+    <view style="height: {{topSpacer}}rpx"></view>
+    <block wx:for="{{visibleParagraphs}}" wx:key="index">
+      <view class="paragraph {{item.editable ? '' : 'readonly'}}">
+        <textarea wx:if="{{item.editable}}" class="textarea" data-index="{{item.index}}" value="{{item.text}}" bindinput="onInput" aria-role="textbox" aria-label="编辑第 {{item.index}} 段"></textarea>
+        <view wx:else>{{item.text}}<view class="reason">{{item.reason}}</view></view>
+      </view>
+    </block>
+    <view style="height: {{bottomSpacer}}rpx"></view>
+  </scroll-view>
+  <view class="replace"><input placeholder="查找文字" value="{{findText}}" bindinput="onFind" aria-label="查找文字"/><input placeholder="替换为" value="{{replaceText}}" bindinput="onReplace" aria-label="替换文字"/><button bindtap="replaceAll" aria-role="button" aria-label="查找并替换">查找并替换</button></view>
+  <view class="actions"><button class="btn" bindtap="saveDocx" disabled="{{busy}}" aria-role="button" aria-label="仅保存 docx">仅保存 docx</button><button class="btn" bindtap="savePdf" disabled="{{busy}}" aria-role="button" aria-label="保存并转 PDF">保存并转 PDF</button></view>
+</view>

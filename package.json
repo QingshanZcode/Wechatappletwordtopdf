@@ -1,0 +1,13 @@
+{
+  "name": "qing-word2pdf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Native WeChat Word to PDF mini program",
+  "scripts": {
+    "test": "node --test tests",
+    "check": "node scripts/check-project.js",
+    "preview": "node scripts/create-preview.js",
+    "audit:fonts": "node scripts/audit-fonts.js"
+  },
+  "engines": { "node": ">=20" }
+}

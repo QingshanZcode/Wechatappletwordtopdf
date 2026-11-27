@@ -1,0 +1,9 @@
+<view wx:if="{{visible}}" class="privacy-mask" catchtouchmove="stopPropagation">
+  <view class="privacy-dialog" aria-role="dialog" aria-label="用户隐私授权">
+    <view class="privacy-title">你的文档，你做主</view>
+    <view class="privacy-copy">为了选择要转换的文档，需要你同意《用户隐私保护指引》。我们只处理你选中的文件。</view>
+    <button class="privacy-link" bindtap="openContract" aria-role="button" aria-label="查看用户隐私保护指引">查看隐私保护指引</button>
+    <button id="agree-btn" class="privacy-agree" open-type="agreePrivacyAuthorization" bindagreeprivacyauthorization="onAgree" aria-role="button" aria-label="同意隐私保护指引">同意并继续</button>
+    <button class="privacy-reject" bindtap="onReject" aria-role="button" aria-label="拒绝隐私授权">暂不同意</button>
+  </view>
+</view>

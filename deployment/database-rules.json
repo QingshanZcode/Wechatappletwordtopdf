@@ -1,0 +1,7 @@
+{
+  "conversions": {
+    "read": "doc._openid == auth.openid",
+    "write": false
+  },
+  "conversion_limits": { "read": false, "write": false }
+}

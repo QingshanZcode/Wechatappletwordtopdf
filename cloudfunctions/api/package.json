@@ -1,0 +1,10 @@
+{
+  "name": "qing-word2pdf-api",
+  "version": "1.0.0",
+  "main": "index.js",
+  "private": true,
+  "dependencies": {
+    "axios": "0.27.2",
+    "wx-server-sdk": "4.0.2"
+  }
+}

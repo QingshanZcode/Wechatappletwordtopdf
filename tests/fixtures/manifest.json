@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "application": "Microsoft Word",
+    "version": "16.0",
+    "build": "16.0.20430",
+    "recordedAt": "2026-10-06T01:46:08.9546006+08:00",
+    "method": "Repaginate + ComputeStatistics(2) + SaveAs2(16) + ExportAsFixedFormat(17); PDF pages checked with pdfinfo"
+  },
+  "fixtures": [
+    {
+      "file": "chinese-long.docx",
+      "coverage": [
+        "chinese-long"
+      ],
+      "pages": 4,
+      "sha256": "433efc820b9b70ef004139a1754a75e3fbcf7e71ffb9e466d387e320e9a05646",
+      "referencePdfSha256": "34df06ea7199b599f07b5b2cf121a8cd2ef5e29fd4561a725d2eff111e30983e"
+    },
+    {
+      "file": "bilingual.docx",
+      "coverage": [
+        "bilingual"
+      ],
+      "pages": 3,
+      "sha256": "49c0bbe40dcbb6a0477bb94b2e81741d4e147064fd61f91a052acb3ec908542f",
+      "referencePdfSha256": "121029d483830349c875be9e568f405373c3654f3955b7fdcfa51ef341a93676"
+    },
+    {
+      "file": "nested-tables.docx",
+      "coverage": [
+        "nested-tables"
+      ],
+      "pages": 2,
+      "sha256": "bac60a7fe294a54f169b9d467af5a366b2d173445c8d85d83a3aff69e7d66bc5",
+      "referencePdfSha256": "e131b4b28fb5e093fe376f9df858adc324a59c392a9ff40230944fdf2b826af3"
+    },
+    {
+      "file": "wrapped-image.docx",
+      "coverage": [
+        "wrapped-image",
+        "bilingual"
+      ],
+      "pages": 3,
+      "sha256": "b7e0f5514c736e9d1d3abbc58e1ee87be9ed6bebb07609b6c9320f673864977e",
+      "referencePdfSha256": "adab413d179c7e0dd5fbc9a71b916ed17795c0f7639c4faad386f00c0c5cd656"
+    },
+    {
+      "file": "columns.docx",
+      "coverage": [
+        "columns"
+      ],
+      "pages": 2,
+      "sha256": "7f272f26e4146d8d3dc6dc77d294440886acbe8a6d0d1ba2d7555ae28d8c2fc3",
+      "referencePdfSha256": "64b160d36f2743d88a11813d15e9c235ef77ceff024be3a41ab9f0c21dfe139a"
+    },
+    {
+      "file": "headers-footers.docx",
+      "coverage": [
+        "headers-footers"
+      ],
+      "pages": 2,
+      "sha256": "b7e1e2af3405f5bb1316bc6477c05f1e27760b1125ae0d413bbcacfae2746fca",
+      "referencePdfSha256": "323584689ed65e0d4aab32d817733651ab6ef57de5e96eb32d5a6b14bd7af606"
+    },
+    {
+      "file": "footnotes.docx",
+      "coverage": [
+        "footnotes"
+      ],
+      "pages": 3,
+      "sha256": "2b9eb771c51befb9c2fa2e3ef6c22dc9308dfbe411d51d761e02fb71e66b5565",
+      "referencePdfSha256": "5823ebc17f3d56f052bbe4e0b624c0d6d63a1b73c687c38e784c16a33dee8e64"
+    },
+    {
+      "file": "odd-even.docx",
+      "coverage": [
+        "odd-even",
+        "headers-footers"
+      ],
+      "pages": 3,
+      "sha256": "cdf6e16cdacd125c8bbbb6f36e2458c4a7acfeda59fa69c69a6d6bfccc417f70",
+      "referencePdfSha256": "6275adaa6b68632131f4e3c9fbea9c94462a9baa007d28adb0c38c95e8f5fff6"
+    },
+    {
+      "file": "table-pagination.docx",
+      "coverage": [
+        "table-pagination"
+      ],
+      "pages": 5,
+      "sha256": "02999c96b99d25b990e819305e0347860d28fdbc42efe1a11e5ff24df2480e04",
+      "referencePdfSha256": "5f38a3b475624b2cfe99339d47c63f7fb808c5f410498cbf0c7305bc6ebb6655"
+    },
+    {
+      "file": "landscape-sections.docx",
+      "coverage": [
+        "landscape-sections"
+      ],
+      "pages": 2,
+      "sha256": "b80ea524881f992eaea10d2205f6904fbb3eff342d4c5074a6aebf2324fe7925",
+      "referencePdfSha256": "70328670ebcdac2971b576b808d7817bc668af8e3dd245991ca20050e9215485"
+    }
+  ]
+}

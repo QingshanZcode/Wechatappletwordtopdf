@@ -1,0 +1,4 @@
+{
+  "navigationBarTitleText": "青Word转PDF",
+  "usingComponents": { "privacy-popup": "/components/privacy-popup/privacy-popup" }
+}

@@ -1,0 +1,11 @@
+{
+  "conversions": [
+    { "name": "history", "fields": [{ "field": "_openid", "order": "asc" }, { "field": "status", "order": "asc" }, { "field": "createdAt", "order": "desc" }] },
+    { "name": "request", "fields": [{ "field": "_openid", "order": "asc" }, { "field": "requestId", "order": "asc" }] },
+    { "name": "expire", "fields": [{ "field": "expireAt", "order": "asc" }] },
+    { "name": "stale", "fields": [{ "field": "status", "order": "asc" }, { "field": "createdAt", "order": "asc" }] }
+  ],
+  "conversion_limits": [
+    { "name": "expire", "fields": [{ "field": "expireAt", "order": "asc" }] }
+  ]
+}

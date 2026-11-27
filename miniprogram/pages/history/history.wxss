@@ -1,0 +1,27 @@
+.history-toolbar { display: flex; justify-content: space-between; margin-top: 44rpx; padding-bottom: 18rpx; border-bottom: 1rpx solid #DEE6E9; }
+.swipe-row { position: relative; overflow: hidden; border-bottom: 1rpx solid #E0E7EA; }
+.swipe-actions { position: absolute; top: 0; right: 0; bottom: 0; display: flex; }
+.swipe-action { flex: 1; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 26rpx; font-weight: 600; background: #13C2C2; }
+.swipe-action.link { background: #3A8FD9; }
+.swipe-action.save { background: #7A6AD8; }
+.swipe-action.delete { background: #D1495B; }
+.swipe-action:active { opacity: 0.86; }
+.record-row { position: relative; display: flex; align-items: center; gap: 8rpx; padding: 30rpx 0; background: #F5F7F8; transition: transform 0.26s cubic-bezier(0.22, 0.8, 0.3, 1); will-change: transform; }
+.record-row.dragging { transition: none; }
+.record-main { flex: 1; min-width: 0; display: flex; gap: 20rpx; align-items: center; }
+.record-main .file-icon { width: 66rpx; height: 88rpx; font-size: 20rpx; }
+.record-main .file-name { font-size: 27rpx; }
+.record-main .file-subtitle { font-size: 22rpx; margin-top: 6rpx; }
+.record-expiry { font-size: 21rpx; color: #087F83; margin-top: 6rpx; }
+.more-button { width: 88rpx; min-height: 88rpx; padding: 0; background: transparent; color: #53616D; font-size: 34rpx; flex-shrink: 0; }
+.empty-state { padding: 82rpx 0 68rpx; text-align: center; }
+.empty-document { width: 102rpx; height: 132rpx; border: 3rpx solid #B4C6CA; border-radius: 10rpx; margin: 0 auto 32rpx; padding: 24rpx 18rpx; }
+.empty-document view { height: 5rpx; background: #B4C6CA; margin-bottom: 16rpx; }
+.empty-document view:last-child { width: 65%; }
+.empty-state .tip { margin-top: 16rpx; }
+.empty-state button { margin: 32rpx auto 0; width: 270rpx; }
+.list-status { display: flex; justify-content: center; align-items: center; gap: 16rpx; padding: 38rpx 0; font-size: 24rpx; color: #66727B; }
+.list-status .loading-ring { width: 32rpx; height: 32rpx; border-width: 3rpx; }
+.load-error { text-align: center; padding: 38rpx 0; }
+.list-end { font-size: 22rpx; text-align: center; color: #66727B; padding-top: 28rpx; }
+.retention-note { text-align: center; color: #66727B; font-size: 22rpx; margin-top: 46rpx; }

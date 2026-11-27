@@ -1,0 +1,16 @@
+node_modules/
+.npm-cache/
+.qa/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+project.private.config.json
+converter-service/fonts/*
+!converter-service/fonts/.gitkeep
+deployment/*.zip
+deployment/word-converter-fonts-only/
+__pycache__/
+*.pyc
+.claude/

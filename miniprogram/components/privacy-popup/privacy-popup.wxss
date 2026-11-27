@@ -1,0 +1,9 @@
+.privacy-mask { position: fixed; inset: 0; z-index: 1000; background: rgba(20, 35, 43, .48); display: flex; align-items: center; justify-content: center; padding: 40rpx; }
+.privacy-dialog { width: 100%; max-width: 640rpx; background: #FFF; padding: 40rpx; border-radius: 16rpx; }
+.privacy-title { font-size: 36rpx; font-weight: 700; }
+.privacy-copy { margin-top: 20rpx; color: #53616D; font-size: 28rpx; line-height: 1.7; }
+button { display: flex; align-items: center; justify-content: center; min-height: 88rpx; font-size: 28rpx; border-radius: 16rpx; line-height: 1.5; }
+button::after { border: 0; }
+.privacy-link, .privacy-reject { background: transparent; color: #087F83; font-size: 26rpx; }
+.privacy-agree { background: #13C2C2; color: #083C40; font-weight: 600; margin-top: 12rpx; }
+.privacy-reject { color: #66727B; }

@@ -1,0 +1,96 @@
+<view class="page convert-page {{status === 'uploading' || status === 'converting' ? 'is-processing' : ''}}">
+  <view class="brand-line"><view class="brand-mark">青</view><text class="header-label">文档转换工具</text><text class="format-pill">WORD → PDF</text></view>
+  <view class="hero-copy">
+    <view class="brand-title"><text class="title-mark">青</text>Word转PDF</view>
+    <view class="hero-accent"></view>
+    <view class="brand-caption">Word 文档一键转 PDF<text class="caption-break">支持预览与转发保存</text></view>
+    <image wx:if="{{status === 'uploading' || status === 'converting'}}" class="processing-art" src="/assets/conversion-art.png" mode="aspectFit" aria-hidden="true" />
+  </view>
+  <view wx:if="{{!configured}}" class="setup-tip">云服务尚未配置，完成部署后即可转换文档。</view>
+
+  <block wx:if="{{status === 'idle'}}">
+    <view class="converter-art" aria-hidden="true">
+      <view class="art-file word-art"><view class="art-lines"><view></view><view></view><view></view></view><text>W</text><view class="art-extension">.doc / .docx</view></view>
+      <view class="art-arrow">→</view>
+      <view class="art-file pdf-art"><view class="art-lines"><view></view><view></view><view></view></view><text>PDF</text><view class="art-extension">清晰 · 易分享</view></view>
+    </view>
+    <view class="choose-block">
+      <view class="option-panel">
+        <view class="option-group">
+          <view class="option-title">转换方式</view>
+          <view class="option-row" aria-role="radiogroup" aria-label="选择转换方式">
+            <view wx:for="{{modes}}" wx:key="value" class="option-chip {{outputMode === item.value ? 'option-active' : ''}}" data-field="outputMode" data-value="{{item.value}}" bindtap="selectOption" aria-role="radio" aria-checked="{{outputMode === item.value}}" aria-label="{{item.label}}：{{item.desc}}">{{item.label}}</view>
+          </view>
+          <block wx:for="{{modes}}" wx:key="value"><view wx:if="{{outputMode === item.value}}" class="option-desc">{{item.desc}}</view></block>
+        </view>
+        <view class="option-group">
+          <view class="option-title">转换引擎</view>
+          <view class="option-row" aria-role="radiogroup" aria-label="选择转换引擎">
+            <view wx:for="{{engines}}" wx:key="value" class="option-chip {{engine === item.value ? 'option-active' : ''}}" data-field="engine" data-value="{{item.value}}" bindtap="selectOption" aria-role="radio" aria-checked="{{engine === item.value}}" aria-label="{{item.label}}：{{item.desc}}">{{item.label}}</view>
+          </view>
+          <block wx:for="{{engines}}" wx:key="value"><view wx:if="{{engine === item.value}}" class="option-desc">{{item.desc}}</view></block>
+        </view>
+      </view>
+      <button class="btn-primary choose-button" bindtap="choose" loading="{{choosing}}" disabled="{{choosing}}" aria-role="button" aria-label="从微信聊天记录选择 Word 文档"><text class="plus-symbol">+</text>从聊天记录选择 Word 文档</button>
+      <button class="btn-ghost" bindtap="openEditor" aria-role="button" aria-label="编辑 Word 文字">编辑 Word 文字</button>
+      <view class="file-limits"><text class="limit-icon">▱</text>支持 .doc / .docx<text class="limit-divider">·</text>单文件最大 10MB</view>
+    </view>
+    <view class="steps-section">
+      <view class="section-heading"><text class="section-title">只需三步</text><text class="tip">从聊天到 PDF</text></view>
+      <view class="step-row"><view class="step-number">01</view><view class="step-icon chat-icon">•••</view><view class="step-copy"><view class="step-title">把 Word 发到微信聊天</view><view class="tip">发送给「文件传输助手」或任意聊天</view></view></view>
+      <view class="step-row"><view class="step-number">02</view><view class="step-icon doc-icon">↗</view><view class="step-copy"><view class="step-title">选择文档，开始转换</view><view class="tip">从聊天记录中选择刚刚发送的文件</view></view></view>
+      <view class="step-row"><view class="step-number">03</view><view class="step-icon pdf-icon">PDF</view><view class="step-copy"><view class="step-title">预览 PDF，转发或保存</view><view class="tip">转换完成即可查看，随时分享给他人</view></view></view>
+      <view class="step-foot"><text class="shield-icon">✓</text>仅处理你选中的文档<text class="limit-divider">·</text>PDF 保留 7 天</view>
+    </view>
+  </block>
+
+  <view wx:if="{{status === 'uploading' || status === 'converting'}}" class="card progress-card">
+    <view class="file-row progress-file-row">
+      <view class="file-icon progress-file-icon" aria-hidden="true">W</view>
+      <view class="file-meta"><view class="file-name progress-file-name">{{selectedName}}</view><view wx:if="{{selectedSize}}" class="file-subtitle">{{selectedSize}}</view></view>
+    </view>
+    <view class="progress-caption">
+      <view class="progress-label"><view class="progress-spinner" aria-hidden="true"></view><text>{{status === 'uploading' ? '正在安全上传' : convertingText}}</text></view>
+      <text class="progress-percent">{{status === 'uploading' ? progress : convertProgress}}%</text>
+    </view>
+    <view class="bar {{status === 'converting' ? 'bar-live' : ''}}" aria-role="progressbar" aria-label="{{status === 'uploading' ? '上传进度' : '转换进度'}} {{status === 'uploading' ? progress : convertProgress}}%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{status === 'uploading' ? progress : convertProgress}}">
+      <view class="bar-fill" style="width: {{status === 'uploading' ? progress : convertProgress}}%"></view>
+      <view class="bar-thumb" style="left: {{status === 'uploading' ? progress : convertProgress}}%" aria-hidden="true"></view>
+    </view>
+    <view class="tip stage-tip">{{status === 'uploading' ? '请保持小程序打开，上传完成后自动转换' : convertTip}}</view>
+    <view class="stage-track" aria-label="{{status === 'uploading' ? '上传进行中，转换和完成尚未开始' : '上传已完成，转换进行中'}}">
+      <view class="stage-item {{status === 'uploading' ? 'stage-active' : 'stage-complete'}}"><text class="stage-badge">01</text><text>上传</text></view>
+      <view class="stage-connector {{status === 'converting' ? 'connector-complete' : ''}}"></view>
+      <view class="stage-item {{status === 'converting' ? 'stage-active' : ''}}"><text class="stage-badge">02</text><text>转换</text></view>
+      <view class="stage-connector"></view>
+      <view class="stage-item"><text class="stage-badge">03</text><text>完成</text></view>
+    </view>
+  </view>
+
+  <block wx:if="{{status === 'done'}}">
+    <view class="completion-heading"><view class="success-mark">✓</view><view><view class="section-title">转换完成</view><view class="tip">你的 PDF 已准备就绪</view></view></view>
+    <view class="card result-card">
+      <view class="file-row"><view class="file-icon pdf">PDF</view><view class="file-meta"><view class="file-name ellipsis">{{result.pdfName}}</view><view class="file-subtitle">{{result.sizeLabel}}<text wx:if="{{result.pageLabel}}"> · {{result.pageLabel}}</text><text wx:if="{{result.modeLabel}}"> · {{result.modeLabel}}</text> · 用时 {{result.seconds}} 秒</view></view></view>
+      <view wx:if="{{result.qualityWarnings.length}}" class="quality-notes">
+        <view class="quality-title">请核对版式</view>
+        <view wx:for="{{result.qualityWarnings}}" wx:key="id" class="quality-note">{{item.text}}</view>
+      </view>
+      <button class="btn-primary" data-action="preview" bindtap="resultAction" disabled="{{actionBusy}}" aria-role="button" aria-label="预览转换后的 PDF">预览 PDF</button>
+      <button class="btn-ghost" data-action="share" bindtap="resultAction" disabled="{{actionBusy}}" aria-role="button" aria-label="发送 PDF 到微信聊天保存">发送到聊天保存</button>
+      <button wx:if="{{pc}}" class="btn-ghost" data-action="save" bindtap="resultAction" disabled="{{actionBusy}}" aria-role="button" aria-label="保存 PDF 到电脑">保存到电脑</button>
+      <button class="text-button" data-action="link" bindtap="resultAction" disabled="{{actionBusy}}" aria-role="button" aria-label="复制 PDF 临时下载链接">复制下载链接</button>
+      <view class="result-retention"><text class="status-dot"></text>PDF 保留 7 天，源 Word 已进入自动删除流程</view>
+    </view>
+    <button class="btn-neutral again-button" bindtap="reset" aria-role="button" aria-label="继续转换其他 Word 文档">继续转换</button>
+  </block>
+
+  <view wx:if="{{status === 'error'}}" class="card error-card">
+    <view class="error-mark">{{pending ? '…' : '!'}}</view><view class="section-title">{{pending ? '文档仍在后台转换' : '这次没能完成转换'}}</view>
+    <view class="error-text">{{errorMessage}}</view>
+    <view class="error-filename ellipsis">{{selectedName}}</view>
+    <button class="btn-primary" bindtap="retry" aria-role="button" aria-label="{{pending ? '查看后台转换结果' : '重试转换当前文档'}}">{{pending ? '查看转换结果' : '重试'}}</button>
+    <button class="btn-ghost" bindtap="restart" disabled="{{choosing}}" aria-role="button" aria-label="重新选择 Word 文档">重新选择</button>
+  </view>
+  <view class="privacy-note"><text class="privacy-symbol">◇</text>仅处理你选中的文档 · PDF 保留 7 天</view>
+</view>
+<privacy-popup />

@@ -4,6 +4,29 @@
 
 转换服务通过 ONLYOFFICE Docs 处理文档，并可在部分失败场景使用 LibreOffice 作为备用引擎。转换结果可能存在字体替换或分页差异，请预览核对。
 
+## 界面预览
+
+以下为小程序实际运行截图，点击图片可查看原图。
+
+<table>
+  <tr>
+    <th width="50%">首页 · 选择文档与转换引擎</th>
+    <th width="50%">转换中 · 任务进度</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/screenshots/home.jpg"><img src="docs/screenshots/home.jpg" alt="青Word转PDF首页，展示转换方式、引擎选择和文档入口" width="300"></a></td>
+    <td align="center"><a href="docs/screenshots/converting.png"><img src="docs/screenshots/converting.png" alt="Word转PDF任务进行中，展示文件信息、进度条和转换步骤" width="300"></a></td>
+  </tr>
+  <tr>
+    <th>转换完成 · 预览与分享</th>
+    <th>转换记录 · 空状态</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/screenshots/conversion-success.png"><img src="docs/screenshots/conversion-success.png" alt="转换完成页面，展示PDF预览、发送到聊天和下载入口" width="300"></a></td>
+    <td align="center"><a href="docs/screenshots/history.png"><img src="docs/screenshots/history.png" alt="转换记录页面，展示暂无记录时的界面和转换入口" width="300"></a></td>
+  </tr>
+</table>
+
 ## 目录
 
 - `miniprogram/`：微信小程序前端。
